@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="color-scheme" content="dark">
+<title>Signal Relay</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="console.css">
+<script defer src="timing.js"></script>
+<script defer src="relay.js"></script>
+</head>
+<body>
+<svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="circle" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/></symbol>
+  <symbol id="diamond" viewBox="0 0 48 48"><path d="M24 4 44 24 24 44 4 24Z"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m0 0 7-7m-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m0 0-7-7m7 7-7 7"/></symbol>
+</svg>
+<main class="console" data-enter>
+  <header class="top">
+    <div>
+      <h1>Signal Relay</h1>
+      <p class="intro">Circle left. Diamond right.</p>
+    </div>
+    <dl class="readouts">
+      <div><dt>Time</dt><dd id="time">60<span>s</span></dd></div>
+      <div><dt>Score</dt><dd id="score">0</dd></div>
+    </dl>
+  </header>
+  <div class="time-rail" aria-hidden="true"><i id="time-bar"></i></div>
+  <div class="layout">
+    <section class="station" aria-label="Routing station" id="station" data-phase="idle" data-cue="none" data-route="none">
+      <div class="scope-label"><span class="led"></span><span id="mode">Ready</span></div>
+      <div class="reader">
+        <div class="trace trace-left" aria-hidden="true"></div>
+        <div class="trace trace-right" aria-hidden="true"></div>
+        <div class="aperture" id="aperture">
+          <svg class="cue cue-round" viewBox="0 0 48 48" aria-hidden="true"><use href="#circle"/></svg>
+          <svg class="cue cue-diamond" viewBox="0 0 48 48" aria-hidden="true"><use href="#diamond"/></svg>
+          <div class="standby" id="standby" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><use href="#circle"/></svg><svg viewBox="0 0 48 48"><use href="#diamond"/></svg>
+          </div>
+          <strong id="centre" class="centre" hidden></strong>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-atomic="true">Match each signal to its lane.</p>
+      <div class="pads">
+        <button class="pad lane-left" id="pad-left" disabled>
+          <svg class="mini" viewBox="0 0 48 48" aria-hidden="true"><use href="#circle"/></svg>
+          <span>Circle</span><kbd aria-label="Left Arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#left"/></svg></kbd>
+        </button>
+        <button class="pad lane-right" id="pad-right" disabled>
+          <svg class="mini" viewBox="0 0 48 48" aria-hidden="true"><use href="#diamond"/></svg>
+          <span>Diamond</span><kbd aria-label="Right Arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#right"/></svg></kbd>
+        </button>
+      </div>
+      <div class="handoff">
+        <button class="action" id="action">Start round</button>
+        <span id="hint">Enter to start · 60 seconds</span>
+      </div>
+    </section>
+    <aside class="scores" aria-labelledby="board-title">
+      <h2 id="board-title">Booth top five</h2>
+      <p id="storage-note">Scores stay in this browser.</p>
+      <ol id="board"><li class="empty">First score is yours to set.</li></ol>
+      <div class="score-note"><strong>+100</strong><span>for each correct route</span></div>
+    </aside>
+  </div>
+</main>
+<noscript>This game needs JavaScript enabled in your browser.</noscript>
+</body>
+</html>
