@@ -9,4 +9,4 @@ The fix separates a malformed record from blocked storage. The game keeps a malf
 
 The Windows Edge regression then checked malformed JSON, a wrong board structure, preservation of valid data, blocked reads, and rejected writes. Each scenario passed under a shortened test clock. The released game uses a 60-second round.
 
-[Original diagnostic XML](evidence/inspect-before-leaderboard.xml) uses the project-relative path emitted by the inspection engine.
+[Original diagnostic XML](inspect-before-leaderboard.xml) retains the project-relative path emitted by the inspection engine.
